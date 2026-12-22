@@ -2,6 +2,7 @@ import zipfile
 from pathlib import Path
 import pandas as pd
 
+
 # A function to load and extract zip file.
 def load_data(file_path: str):
     """Gives the zip file, extract and returns the extracted dataset."""
@@ -27,10 +28,8 @@ def load_data(file_path: str):
     
     # Identify and store in the correct variable.
     for file in extracted_files:
-
         if "train" in file.lower():
-            train_file = file
-            
+            train_file = file   
         elif "test" in file.lower():
             test_file = file
 
@@ -42,11 +41,3 @@ def load_data(file_path: str):
     test = pd.read_csv(test_file)
     
     return train, test
-
-
-
-
-
-
-if __name__ == "__main__":
-    extract_and_load_dataset("data/archive (23).zip")
