@@ -17,11 +17,16 @@ classifiers = [
 ]
 dependencies = [
     "loguru",
+    "matplotlib>=3.10.9",
     "mkdocs",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
     "pip",
     "pytest",
     "python-dotenv",
     "ruff",
+    "scikit-learn>=1.7.2",
+    "seaborn>=0.13.2",
     "tqdm",
     "typer",
 ]
@@ -39,4 +44,9 @@ extend-select = ["I"]  # Add import sorting
 [tool.ruff.lint.isort]
 known-first-party = ["credit_card_fraud_detection"]
 force-sort-within-sections = true
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.3.0",
+]
 
